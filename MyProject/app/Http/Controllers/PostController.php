@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Book;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -13,8 +14,8 @@ class PostController extends Controller
      */
     public function index()
     {
-        $users=User::all();
-        return view('user.main', compact('users'));
+        $books=Book::all();
+        return view('book.main', compact('books'));
     }
 
     /**
@@ -22,7 +23,8 @@ class PostController extends Controller
      */
     public function create(Request $request)
     {
-        return view('user.create');
+        // return view('user.create');
+        return view('book.create');
     }
 
     /**
@@ -30,18 +32,14 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+    $request->validate([
             'name'=>'required|string|max:255',
-            'adress'=>'required|string|max:255',
-            'tell'=>'required|string|max:255',
         ]);
-    User::create([
+    Book::create([
         'name' => $request->name,
-        'adress'=>$request->adress,
-        'tell' => $request->tell,
     ]);
 
-    return redirect('/users')->with('success', 'User created successfully!');
+    return redirect('/books')->with('success', 'User created successfully!');
     }
 
     /**
@@ -57,8 +55,8 @@ class PostController extends Controller
      */
     public function edit(string $id)
     {
-         $user = User::findOrFail($id);
-    return view('user.edit', compact('user'));
+     $book = Book::findOrFail($id);
+    return view('book.edit', compact('book'));
     }
 
     /**
@@ -66,16 +64,14 @@ class PostController extends Controller
      */
     public function update(Request $request, string $id)
     {
-         $request->validate([
+     $request->validate([
         'name' => 'required|string|max:255',
-        'adress' => 'required|string|max:255',
-        'tell' => 'required|string|max:255',
     ]);
 
-    $user = User::findOrFail($id);
-    $user->update($request->only(['name', 'adress', 'tell']));
+    $book = Book::findOrFail($id);
+    $book->update($request->only(['name']));
 
-    return redirect()->route('users.index')->with('success', 'User updated successfully.');
+    return redirect()->route('books.index')->with('success', 'Book updated successfully.');
     }
 
     /**
@@ -83,9 +79,9 @@ class PostController extends Controller
      */
     public function destroy(string $id)
     {
-        $user = User::findOrFail($id);
-    $user->delete();
+    $book = Book::findOrFail($id);
+    $book->delete();
 
-    return redirect()->route('users.index')->with('success', 'User deleted successfully.');
+    return redirect()->route('books.index')->with('success', 'Book deleted successfully.');
     }
 }

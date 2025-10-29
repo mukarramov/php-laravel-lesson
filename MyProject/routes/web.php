@@ -13,3 +13,4 @@ Route::get('/contact', [MyController::class, 'contact']);
 Route::get('/posts', [MyController::class, 'posts']);
 
 Route::resource('users', PostController::class);
+Route::resource('books', PostController::class);
