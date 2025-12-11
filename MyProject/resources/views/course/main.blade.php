@@ -1,32 +1,30 @@
-<h1>All Students</h1>
+<h1>All Courses</h1>
 
-<a href="{{ route('users.create') }}">Add User</a>
+<a href="{{ route('courses.create') }}">Add Course</a>
 
 <table border="1">
     <tr>
         <th>ID</th>
         <th>Name</th>
-        <th>Tell</th>
-        <th>Edit</th>
-        <th>Delete</th>
+        <th>Discription</th>
     </tr>
 
-    @foreach ($users as $user)
+    @foreach ($courses as $course)
         <tr>
-            <td>{{ $user->id }}</td>
-            <td>{{ $user->name }}</td>
-            <td>{{ $user->tell }}</td>
+            <td>{{ $course->id }}</td>
+            <td>{{ $course->name }}</td>
+            <td>{{ $course->discription }}</td>
 
             <!-- Edit Button -->
             <td>
-                <a href="{{ route('users.edit', $user->id) }}">
+                <a href="{{ route('courses.edit', $course->id) }}">
                     <button>Edit</button>
                 </a>
             </td>
 
             <!-- Delete Button -->
             <td>
-                <form action="{{ route('users.destroy', $user->id) }}" method="POST"
+                <form action="{{ route('courses.destroy', $course->id) }}" method="POST"
                     onsubmit="return confirm('Are you sure?');">
                     @csrf
                     @method('DELETE')

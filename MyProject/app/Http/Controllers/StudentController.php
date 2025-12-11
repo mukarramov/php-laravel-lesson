@@ -3,19 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Book;
-use App\Models\User;
+use App\Models\Student;
 use Illuminate\Http\Request;
 
-class PostController extends Controller
+class StudentController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $books=Book::all();
-        return view('book.main', compact('books'));
+
+        $students = Student::with('courses')->get();
+return view('student.main', compact('students'));
     }
 
     /**
@@ -23,8 +23,7 @@ class PostController extends Controller
      */
     public function create(Request $request)
     {
-        // return view('user.create');
-        return view('book.create');
+        return view('student.create');
     }
 
     /**
@@ -34,12 +33,14 @@ class PostController extends Controller
     {
     $request->validate([
             'name'=>'required|string|max:255',
+            'age'=>'required|int'
         ]);
-    Book::create([
+    Student::create([
         'name' => $request->name,
+        'age' => $request->age,
     ]);
 
-    return redirect('/books')->with('success', 'User created successfully!');
+    return redirect('/students')->with('success', 'Student created successfully!');
     }
 
     /**
@@ -55,8 +56,9 @@ class PostController extends Controller
      */
     public function edit(string $id)
     {
-     $book = Book::findOrFail($id);
-    return view('book.edit', compact('book'));
+     $student = Student::findOrFail($id);
+
+     return view('student.edit', compact('student'));
     }
 
     /**
@@ -66,12 +68,13 @@ class PostController extends Controller
     {
      $request->validate([
         'name' => 'required|string|max:255',
+        'age' => 'required|int',
     ]);
 
-    $book = Book::findOrFail($id);
-    $book->update($request->only(['name']));
+    $student = Student::findOrFail($id);
+    $student->update($request->only(['name', 'age']));
 
-    return redirect()->route('books.index')->with('success', 'Book updated successfully.');
+    return redirect()->route('students.index')->with('success', 'Student updated successfully.');
     }
 
     /**
@@ -79,9 +82,9 @@ class PostController extends Controller
      */
     public function destroy(string $id)
     {
-    $book = Book::findOrFail($id);
-    $book->delete();
+    $student = Student::findOrFail($id);
+    $student->delete();
 
-    return redirect()->route('books.index')->with('success', 'Book deleted successfully.');
+    return redirect()->route('students.index')->with('success', 'Student deleted successfully.');
     }
 }

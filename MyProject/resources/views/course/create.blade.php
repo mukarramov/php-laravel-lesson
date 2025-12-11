@@ -1,10 +1,13 @@
-<h1>Create New Book</h1>
+<h1>Create New User</h1>
 
-<form action="{{ route('books.store') }}" method="POST">
+<form action="{{ route('courses.store') }}" method="POST">
     @csrf
 
     <label for="name">Name:</label>
     <input type="text" name="name" required><br><br>
+
+    <label for="discription">Discription:</label>
+    <input type="text" name="discription" required><br><br>
 
     <button type="submit">Save</button>
 </form>
