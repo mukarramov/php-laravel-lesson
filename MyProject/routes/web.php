@@ -18,9 +18,6 @@ Route::get('/posts', [MyController::class, 'posts']);
 Route::resource('students', StudentController::class);
 Route::resource('courses', CourseController::class);
 
-Route::get('/students/{student}/courses', [EnrollmentController::class, 'edit'])->name('students.courses.edit');
-Route::post('/students/{student}/courses', [EnrollmentController::class, 'update'])->name('students.courses.update');
-
-Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+// Custom routes for assigning courses
 Route::get('/courses/{course}/students', [CourseController::class, 'showUsers'])->name('courses.users');
 Route::post('/courses/{course}/assign/{student}', [CourseController::class, 'assignStudent'])->name('courses.assign');
